@@ -1,0 +1,61 @@
+export PREFIX=/data/data/com.itsaky.androidide/files/usr
+export PATH="$PREFIX/bin:$PATH"
+
+mkdir -p "$HOME/arai-key-test"
+
+busybox unzip -p "$HOME/bootstrap-aarch64.zip" \
+share/termux-keyring/itsaky.gpg \
+> "$HOME/arai-key-test/itsaky.gpg"
+
+ls -lh "$HOME/arai-key-test/itsaky.gpg"
+
+
+
+
+paste one by one
+
+
+curl -fL \
+https://packages.androidide.com/apt/termux-main/dists/stable/InRelease \
+-o "$HOME/arai-key-test/InRelease"
+
+
+
+export PREFIX=/data/data/com.itsaky.androidide/files/usr
+export PATH="$PREFIX/bin:$PATH"
+
+mkdir -p "$HOME/arai-key-test"
+
+echo "1. Extracting updated signing key..."
+busybox unzip -p "$HOME/bootstrap-aarch64.zip" \
+share/termux-keyring/itsaky.gpg \
+> "$HOME/arai-key-test/itsaky.gpg" || exit 1
+
+echo "2. Downloading repository metadata..."
+curl -fL \
+https://packages.androidide.com/apt/termux-main/dists/stable/InRelease \
+-o "$HOME/arai-key-test/InRelease" || exit 1
+
+echo "3. Verifying repository signature..."
+gpgv --keyring "$HOME/arai-key-test/itsaky.gpg" \
+"$HOME/arai-key-test/InRelease"
+
+echo "Verification exit code: $?"
+
+
+
+export PREFIX=/data/data/com.itsaky.androidide/files/usr
+export PATH="$PREFIX/bin:$PATH"
+
+apt-get update &&
+apt-get install gnupg python -y &&
+echo "===== FINAL CHECK =====" &&
+python --version &&
+gpg --version &&
+apt-get check
+
+python --version
+gpg --version
+apt-get check
+
+
